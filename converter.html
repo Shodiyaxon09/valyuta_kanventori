@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konvertor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrap">
+    <nav class="nav">
+      <a class="back" href="index.html">← Bosh sahifa</a>
+      <button id="themeBtn" class="ghost" type="button">☀️</button>
+    </nav>
+
+    <header class="head">
+      <h1>Valyuta konvertori</h1>
+      <p id="status" class="status">Kurslar yuklanmoqda…</p>
+    </header>
+
+    <div class="layout">
+
+      <div class="stack">
+        <section class="panel">
+          <label for="amount">Miqdor</label>
+          <input type="text" id="amount" inputmode="decimal" value="100" autocomplete="off">
+
+          <div class="row">
+            <div class="col">
+              <label for="from">Qaysi valyutadan</label>
+              <select id="from"></select>
+            </div>
+            <button id="swapBtn" class="swap" type="button" aria-label="Valyutalarni almashtirish">⇄</button>
+            <div class="col">
+              <label for="to">Qaysi valyutaga</label>
+              <select id="to"></select>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <small id="resFrom"></small>
+            <div id="result" class="big">—</div>
+            <div id="rateInfo" class="rate"></div>
+            <button id="copyBtn" class="ghost" type="button">Nusxalash</button>
+          </div>
+          <p id="error" class="error"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Boshqa valyutalarda</h2>
+          <div id="multi" class="multi"></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>1 birlik necha so'm?</h2>
+          <div class="chart-wrap"><canvas id="chart"></canvas></div>
+          <p id="chartNote" class="status"></p>
+        </section>
+
+        <section class="panel">
+          <h2>So'nggi hisoblashlar</h2>
+          <ul id="history"></ul>
+          <button id="clearBtn" class="ghost" type="button">Tarixni tozalash</button>
+        </section>
+      </div>
+
+    </div>
+
+    <section class="panel">
+      <h2>Kurslar jadvali</h2>
+      <input type="text" id="search" placeholder="Valyutani qidiring (masalan: dollar yoki EUR)" autocomplete="off">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Kod</th><th>Nomi</th><th class="num">1 birlik = so'm</th></tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <p class="status">Qatorni bossangiz, o'sha valyuta konvertorga tanlanadi.</p>
+    </section>
+
+    <p class="footer">Muallif: Ozodova Shodiyaxon</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
